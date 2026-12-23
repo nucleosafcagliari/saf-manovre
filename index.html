@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAF Manovre</title>
+<link rel="icon" href="favicon-64.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#d8232f">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SAF Manovre">
+<style>html,body{height:100%;margin:0;background:#111417;color:#f1f3f4;font:16px/1.5 Arial,sans-serif}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+#c{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:0 20px;box-sizing:border-box}#c img{width:112px}#c p{margin:0}a{color:#8cc4ff}</style></head>
+<body><div id="c"><img src="icona-192.png" alt=""><p id="t">Apro SAF Manovre…</p><p><a id="a">Se non si apre, tocca qui</a></p></div>
+<script>
+// Link dell'app: se un giorno cambia, si cambia solo qui
+const APP='https://script.google.com/macros/s/AKfycbx00S7_OKJQMORmLBk7Uo7m1T_O2KnhsI4P3RGgINOYwTTRWNtcbkZXMs2IGoT3kuQW/exec';
+document.getElementById('a').href=APP;
+if(navigator.onLine===false)document.getElementById('t').textContent='Serve la connessione per aprire l\'app.';
+else{const f=document.createElement('iframe');f.title='SAF Manovre';f.allow='geolocation *; clipboard-write *; fullscreen *';f.style.visibility='hidden';f.onload=()=>f.style.visibility='';f.src=APP;document.body.append(f)}
+addEventListener('online',()=>{if(!document.querySelector('iframe'))location.reload()});
+</script></body></html>
