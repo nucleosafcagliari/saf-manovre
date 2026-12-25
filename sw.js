@@ -1,6 +1,6 @@
 // Tiene una copia dell'app sul dispositivo: si apre anche senza rete
-const C='saf-manovre-7';
-const F=['./','manifest.webmanifest','icona-192.png','icona-512.png','favicon-64.png','apple-touch-icon.png'];
+const C='saf-manovre-8';
+const F=['./','manifest.webmanifest','icona-192.png','icona-512.png','favicon-64.png','apple-touch-icon.png','vista3d.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('saf-manovre-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
